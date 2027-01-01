@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Teacher Dashboard</h1>
+        <div class="welcome-message">
+            <p>Welcome, <strong>{{ session['name'] }}</strong> ({{ session['subject'] }})</p>
+        </div>
+    </div>
+    
+    <div class="dashboard-content">
+        <h2 class="section-title">Update Marks for {{ subject }}</h2>
+        
+        <div class="table-container">
+            <table class="marks-table">
+                <thead>
+                    <tr>
+                        <th>Reg No</th>
+                        <th>Student Name</th>
+                        <th>Marks</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <form method="POST" action="{{ url_for('update_marks') }}">
+                            <td>{{ student['reg_no'] }}</td>
+                            <td>{{ student['name'] }}</td>
+                            <td>
+                                <input type="number" name="marks" value="{{ student['marks'] or 0 }}" min="0" max="100" required>
+                                <input type="hidden" name="reg_no" value="{{ student['reg_no'] }}">
+                            </td>
+                            <td><button type="submit" class="btn btn-update">Update</button></td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="dashboard-footer">
+        <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+    </div>
+</div>
+{% endblock %}

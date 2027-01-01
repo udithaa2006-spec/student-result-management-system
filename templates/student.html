@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Student Dashboard</h1>
+        <div class="welcome-message">
+            <p>Welcome, <strong>{{ student['name'] }}</strong> ({{ student['reg_no'] }})</p>
+        </div>
+    </div>
+    
+    <div class="dashboard-content">
+        <h2 class="section-title">Your Results</h2>
+        
+        <div class="result-summary">
+            <div class="summary-card">
+                <span class="summary-label">Total Marks</span>
+                <span class="summary-value">{{ total }}</span>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">Percentage</span>
+                <span class="summary-value">{{ (total/5)|round(2) }}%</span>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result['subject_name'] }}</td>
+                        <td>{{ result['marks'] }}</td>
+                        <td>
+                            {% if result['marks'] >= 90 %}A+
+                            {% elif result['marks'] >= 80 %}A
+                            {% elif result['marks'] >= 70 %}B+
+                            {% elif result['marks'] >= 60 %}B
+                            {% elif result['marks'] >= 50 %}C
+                            {% else %}D
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="total-row">
+                        <td><strong>Total</strong></td>
+                        <td><strong>{{ total }}</strong></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="dashboard-footer">
+        <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+    </div>
+</div>
+{% endblock %}
