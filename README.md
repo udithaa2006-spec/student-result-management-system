@@ -54,3 +54,14 @@ B.Tech Information Technology Student
 License
 
 This project is developed for educational purposes
+
+## Screenshots
+
+### Student Dashboard
+![Student Dashboard](screenshots/Screenshot%201.png)
+
+### Teacher Dashboard
+![Teacher Dashboard](screenshots/Screenshot%202.png)
+
+### Login Page
+![Login Page](screenshots/Screenshot%203.png)
